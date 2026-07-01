@@ -109,7 +109,7 @@ export function ConciergeChat({
   }, [messages, busy]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft/60 shadow-[0_40px_120px_-60px_rgba(0,0,0,1)] backdrop-blur">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft shadow-[0_40px_120px_-60px_rgba(0,0,0,1)]">
       {/* WhatsApp-style identity row */}
       <header className="flex items-center gap-3 border-b border-ink-line bg-ink-soft/80 px-5 py-3.5">
         <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold to-gold-soft font-display text-lg font-semibold text-ink">
