@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ── SEVN editorial palette ───────────────────────────────────────── */
+:root {
+  --ink: #0b0b0d; /* near-black canvas */
+  --ink-soft: #131316; /* raised surface */
+  --ink-line: #26262b; /* hairline borders */
+  --ivory: #f3efe7; /* warm primary text */
+  --ivory-dim: #a39e92; /* muted text */
+  --gold: #c8a96a; /* champagne accent */
+  --gold-soft: #9a8556; /* dim accent */
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-ivory: var(--ivory);
+  --color-ivory-dim: var(--ivory-dim);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+* {
+  border-color: var(--ink-line);
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(200, 169, 106, 0.06), transparent 60%),
+    radial-gradient(80% 60% at 100% 100%, rgba(200, 169, 106, 0.04), transparent 55%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* fine uppercase label */
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* hairline divider with fading edges */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold-soft);
+}
+.rule::before,
+.rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, var(--ink-line), transparent);
+}
+
+/* custom scrollbar inside the chat */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #2c2c32;
+  border-radius: 99px;
+}
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c32 transparent;
+}
+
+/* entrance animations */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade {
+  animation: fade 0.8s ease both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* typing dots */
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.dot {
+  animation: blink 1.3s infinite both;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .animate-slide-in,
+  .dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,7 @@
+# sharp (Next image optim — unused here) and unrs-resolver (eslint-only)
+# don't need their native build scripts. Decision made: don't build them.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+# don't re-run `install` before `pnpm dev` / `pnpm build`
+verifyDepsBeforeRun: false
